@@ -1,31 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Public questions on social media about CY ONE CARD: top questions by frequency, platform breakdown, observable demographics and numbered sources.">
+<meta name="description" content="CY ONE CARD: δημόσια ερωτήματα στα μέσα κοινωνικής δικτύωσης.">
 <meta name="robots" content="index, follow">
-<title>Cyprus Social Media Questions: CY ONE CARD</title>
+<title>CY ONE CARD</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2316284a'/%3E%3Ctext x='20' y='26' font-size='16' text-anchor='middle' fill='%23d9b65a' font-family='Arial' font-weight='bold'%3ECQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Μετάβαση στο περιεχόμενο</a>
 <header class="topbar">
   <div class="wrap">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">CQ</div>
       <div class="brand-text">
-        <div class="brand-title" data-i18n="brand">Cyprus Social Media Questions</div>
-        <div class="brand-sub" data-i18n="brandSub">Public questions on social media, by topic</div>
+        <div class="brand-title" data-i18n="brand">Ερωτήματα Πολιτών στα Μέσα Κοινωνικής Δικτύωσης</div>
+        <div class="brand-sub" data-i18n="brandSub">Δημόσια ερωτήματα στα μέσα κοινωνικής δικτύωσης, ανά θέμα</div>
       </div>
     </div>
     <div class="controls">
-      <label class="topic-label" for="topicSelect" data-i18n="topicLabel">Topic</label>
-      <select id="topicSelect" class="topic-select" aria-label="Topic"></select>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="el" aria-pressed="false">ΕΛ</button>
+      <div class="topic-pick">
+        <label class="topic-label" for="topicSelect" data-i18n="topicLabel">Θέμα</label>
+        <select id="topicSelect" class="topic-select"></select>
+      </div>
+      <div class="lang" role="group" data-i18n-aria="langGroup" aria-label="Γλώσσα">
+        <button type="button" data-lang="el" aria-pressed="true" lang="el">ΕΛ</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
       </div>
     </div>
   </div>
@@ -33,7 +35,7 @@
 
 <div class="hero">
   <div class="wrap">
-    <span class="eyebrow" id="heroEyebrow">Topic #1</span>
+    <span class="eyebrow" id="heroEyebrow"></span>
     <h1 id="heroTitle">CY ONE CARD</h1>
     <p class="lead" id="heroLead"></p>
     <div class="meta-row" id="heroMeta"></div>
@@ -42,29 +44,32 @@
 
 <main id="main">
   <div class="wrap">
-    <div class="kpis" id="kpis" aria-label="Key figures"></div>
+    <section id="overview" class="card overview"></section>
+    <div class="kpis" id="kpis"></div>
   </div>
   <nav class="secnav" aria-label="Sections">
     <div class="wrap">
-      <a href="#about" data-i18n="navAbout">The initiative</a>
-      <a href="#top" data-i18n="navTop">Top 10 questions</a>
-      <a href="#allq" data-i18n="navAll">All questions</a>
-      <a href="#platforms" data-i18n="navPlatforms">Platform breakdown</a>
-      <a href="#demo" data-i18n="navDemo">Demographics</a>
-      <a href="#method" data-i18n="navMethod">Methodology and limits</a>
-      <a href="#media" data-i18n="navMedia">Media context</a>
-      <a href="#sources" data-i18n="navSources">Sources</a>
+      <a href="#overview" data-i18n="navOverview">Επισκόπηση</a>
+      <a href="#about" data-i18n="navAbout">Η πρωτοβουλία</a>
+      <a href="#top" data-i18n="navTop">Τα 10 πρώτα ερωτήματα</a>
+      <a href="#allq" data-i18n="navAll">Όλα τα ερωτήματα</a>
+      <a href="#platforms" data-i18n="navPlatforms">Πλατφόρμες</a>
+      <a href="#demo" data-i18n="navDemo">Δημογραφικά</a>
+      <a href="#method" data-i18n="navMethod">Μεθοδολογία</a>
+      <a href="#media" data-i18n="navMedia">Πλαίσιο από τα ΜΜΕ</a>
+      <a href="#sources" data-i18n="navSources">Πηγές</a>
     </div>
   </nav>
   <div class="wrap">
     <section id="about" class="card"></section>
     <section id="top" class="card">
-      <h2 data-i18n="top">Top 10 questions by frequency</h2>
+      <h2 data-i18n="top">Τα 10 πρώτα ερωτήματα κατά συχνότητα</h2>
       <p class="sub" data-i18n="topSub"></p>
+      <p class="ranknote" id="rankNote"></p>
       <div class="filters">
-        <input type="search" id="fSearch" data-i18n-ph="searchPh" placeholder="Search questions, themes or quotes" aria-label="Search questions">
-        <select id="fPlatform" aria-label="Platform"></select>
-        <select id="fTheme" aria-label="Theme"></select>
+        <input type="search" id="fSearch">
+        <select id="fPlatform" data-i18n-aria="platform"></select>
+        <select id="fTheme" data-i18n-aria="theme"></select>
         <span class="count" id="fCount" aria-live="polite"></span>
       </div>
       <ol class="qlist" id="qlist"></ol>
